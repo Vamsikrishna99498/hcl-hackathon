@@ -5,6 +5,11 @@ from __future__ import annotations
 from researchiq.schemas import BenchmarkRow, PaperProfile
 
 
+def save_profile(profile: PaperProfile) -> None:
+    """Persist a profile to settings.PROFILES_DIR/<paper_id>.json."""
+    raise NotImplementedError
+
+
 def get_profile(paper_id: str) -> PaperProfile | None:
     """Profile of one paper. Stub: returns None."""
     return None
