@@ -27,7 +27,6 @@ MODULES = [
     "researchiq.workflows.ask",
     "researchiq.workflows.compare",
     "researchiq.workflows.visual",
-    "researchiq.workflows.synthesize",
 ]
 
 

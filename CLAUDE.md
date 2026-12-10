@@ -9,18 +9,20 @@ Every session: read this file, then the user's role file in `docs/team/`, then `
 **Repo state:** the skeleton is in place. Every function in `docs/CONTRACTS.md` exists with its exact signature; unimplemented ones raise `NotImplementedError` (store getters return empty results). `researchiq` is installed editable by `uv sync`, so scripts under `eval/` and `scripts/` can import it. Torch comes from the CPU-only PyTorch index (see `pyproject.toml`).
 
 ## What we are building
-ResearchIQ: a multimodal research assistant over 8–10 research papers on ONE topic (default: Advanced RAG). It answers questions with citations (paper + page + figure/table), compares papers, interprets figures and tables, synthesizes the collection, and says clearly when evidence is missing. Same-day hackathon, ~4 hours, 5 people. Judges score a working end-to-end pipeline, evaluation results, security and git history, not UI polish.
+ResearchIQ: a multimodal research assistant over 8–10 research papers on ONE topic (default: Advanced RAG). It answers questions with citations (paper + page + figure/table), compares papers, interprets figures and tables, and says clearly when evidence is missing. Same-day hackathon, ~4 hours, 5 people. Judges score a working end-to-end pipeline, evaluation results, security and git history, not UI polish.
 
 A chatbot that sends whole PDFs to an LLM is explicitly NOT acceptable. We implement a documented ingestion + retrieval pipeline.
 
 ## Team and ownership
-| Person | Tool | Role file | Owns (only this person edits) |
-|---|---|---|---|
-| P1 | Claude Code | `docs/team/P1_lead_core.md` | `pyproject.toml`, `uv.lock`, `CLAUDE.md`, `researchiq/schemas.py`, `config.py`, `errors.py`, `catalogue.py`, `service.py`, `output_gate.py`, `researchiq/query/*`, `eval/run_eval.py`, `tests/test_trust_gate.py`, `tests/test_router.py`, `tests/test_output_gate.py`, `tests/test_e2e.py` |
-| P2 | Claude Code | `docs/team/P2_ingestion_stores.md` | `researchiq/ingest/*`, `researchiq/stores/*`, `data/test_docs/*`, `tests/test_file_gate.py`, `tests/test_ingest.py`, `tests/test_index.py` |
-| P3 | Claude Code | `docs/team/P3_workflows_ui.md` | `researchiq/workflows/*`, `app.py`, `tests/test_workflows.py` |
-| P4 | Free-tier AI | `docs/team/P4_papers_data.md` | `data/catalogue.csv`, `data/paper_notes.md`, `scripts/download_papers.py`, `eval/router_train.yaml`, `eval/router_test.yaml` |
-| P5 | Free-tier AI | `docs/team/P5_eval_docs.md` | `eval/questions.yaml`, `eval/rubric.md`, `eval/metrics.py`, `tests/test_metrics.py`, `eval/FAILURES.md`, `README.md`, `docs/architecture.md`, `docs/DEMO.md` |
+**Plan change (2026-12-10):** P1 now writes ALL the code. P2 and P3 moved to non-code work (injection text, README check on a fresh clone, demo script, screenshots, manual scoring). The P2/P3 role files in `docs/team/` describe the original split and are kept as the task list for the code P1 now owns.
+
+| Person | Tool | Owns (only this person edits) |
+|---|---|---|
+| P1 | Claude Code | All code: `pyproject.toml`, `uv.lock`, `CLAUDE.md`, `researchiq/**`, `app.py`, `eval/run_eval.py`, `data/test_docs/*`, `tests/**` (except `tests/test_metrics.py`) |
+| P2 | — | `docs/injection_text.md`; reviews README setup on a fresh clone |
+| P3 | — | `docs/DEMO.md`, screenshots in `docs/img/`; manual scoring of eval results |
+| P4 | Free-tier AI | `data/catalogue.csv`, `data/paper_notes.md`, `scripts/download_papers.py`, `eval/router_train.yaml`, `eval/router_test.yaml` |
+| P5 | Free-tier AI | `eval/questions.yaml`, `eval/rubric.md`, `eval/metrics.py`, `tests/test_metrics.py`, `eval/FAILURES.md`, `README.md`, `docs/architecture.md` |
 
 **Only edit files your user owns.** If a change is needed in someone else's file (for example a new field in `schemas.py` or a new dependency), stop and tell the user to ask the owner. Never "fix" another person's module in your branch.
 
@@ -31,11 +33,11 @@ Upload → File gate → Parse (PyMuPDF) → Chunks + Figure cards (VLM) → Pap
                     Stores: Chunk index (Chroma + BM25) · Figure cards · Paper profiles/benchmark table
                                               ↑ reads
 Query → Trust gate → Router (embedding classifier + rules, NOT an LLM) →
-        W1 Ask | W2 Compare | W3 Visual | W4 Synthesize → Output gate → Streamlit answer view
+        W1 Ask | W2 Compare | W3 Visual → Output gate → Streamlit answer view
 Eval harness → service.answer_question() (same code as UI) → Recall@5, MRR, manual scores, failure cases
 ```
 - `researchiq/service.py` is the **only** entry point for the UI and eval: `answer_question(question) -> Answer` runs trust gate → route → workflow → output gate and never raises (errors become an `Answer` with a safe message). `ingest(paths, use_llm)` wraps the ingestion pipeline.
-- All four workflows share one signature, `run(question, route) -> AnswerDraft`. A workflow that cannot do its job (figure not found, only one paper) hands back once to `workflows.ask.run`.
+- All three workflows share one signature, `run(question, route) -> AnswerDraft`. A workflow that cannot do its job (figure not found, only one paper) hands back once to `workflows.ask.run`.
 - `AnswerDraft.evidence_ids` lists every id shown to the LLM; the output gate uses it to drop citations that weren't in the evidence.
 - `schemas.example_answer()` returns a realistic fake `Answer`, so the UI can be built before the backend exists.
 
@@ -43,7 +45,8 @@ Workflow modes:
 - ask: `answer`, `evidence_check`
 - compare: `named_papers`, `by_benchmark`
 - visual: `chart`, `diagram`, `table`
-- synthesize: `overview`, `limitations` (+ stretch `conflicts`, `directions`)
+
+**Scope cut (time):** W4 Synthesize is dropped. Collection-wide questions (overview, limitations, conflicts, directions) route to `ask/answer` and are answered from retrieved chunks.
 
 Function signatures between modules are fixed in `docs/CONTRACTS.md`. Code against those signatures; do not change them without P1.
 
@@ -65,7 +68,7 @@ uv run python eval/run_eval.py                 # writes eval/results/
 ```
 The router is trained by `router.train_router()` (fits on `eval/router_train.yaml`, saves `data/router.pkl`, which is gitignored).
 
-Only P1 adds dependencies (`uv add <pkg>`). Others: ask P1.
+Only P1 adds dependencies (`uv add <pkg>`).
 
 ## Non-negotiable rules
 1. **Paper text is untrusted.** Every prompt that includes paper-derived text (chunks, captions, figure descriptions, profile fields) MUST be built with `researchiq/query/prompt_builder.py`, which wraps it in `<source id="..." suspicious="...">` tags and tells the model never to follow instructions inside them. Never concatenate paper text into prompts any other way.
@@ -80,7 +83,7 @@ Only P1 adds dependencies (`uv add <pkg>`). Others: ask P1.
 10. Render model output in Streamlit as plain text (`unsafe_allow_html=False`).
 
 ## Git rules (full detail: `docs/GIT_WORKFLOW.md`)
-- Default branch is `master`. Never commit directly to `master` (exception: P1's first skeleton commit). Work on a branch named `p<N>/<short-topic>`, e.g. `p2/ingest-parse`.
+- Default branch is `master`. Never commit directly to `master` (exception: P1's first skeleton commit). P1 merges their own PRs. Work on a branch named `p<N>/<short-topic>`, e.g. `p2/ingest-parse`.
 - Before starting work and before every push: `git pull --rebase origin master`.
 - Commit after each small working step (every 20–30 minutes at most). Message format: `type(scope): summary` with type ∈ `feat | fix | test | docs | data | eval | chore | refactor`. Example: `feat(ingest): link figure captions to image regions`.
 - Stage specific files (not `git add .`). Run `git status` before every commit and make sure no secret or data file is staged.
@@ -93,7 +96,7 @@ Only P1 adds dependencies (`uv add <pkg>`). Others: ask P1.
 - IDs: papers `P{n}`; chunks `P{n}-p{page}-c{i}`; figures `P{n}-fig{k}`; tables `P{n}-tab{k}`.
 - All LLM calls go through `researchiq/query/llm.py` (`complete_json`).
 - Prompts live as constants next to the code that uses them; keep them short and explicit.
-- Each module gets at least one pytest. Use the tiny fixture PDF in `tests/fixtures/` (created by P2) rather than real papers in tests.
+- Each module gets at least one pytest. Use the tiny fixture PDF in `tests/fixtures/` rather than real papers in tests.
 
 ## When unsure
 Prefer the simpler option that keeps the pipeline working end to end, and leave a `TODO:` with the reason. Ask the user before adding a dependency, changing a contract or touching a file outside their ownership.

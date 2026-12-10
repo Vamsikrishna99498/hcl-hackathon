@@ -112,7 +112,7 @@ class SourceItem(BaseModel):
 class Route(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    workflow: Literal["ask", "compare", "visual", "synthesize"]
+    workflow: Literal["ask", "compare", "visual"]
     mode: str
     papers: list[str] = []
     figure_ref: str | None = None
