@@ -17,7 +17,7 @@ def _env(name: str, default: str = "") -> str:
 
 @dataclass(frozen=True)
 class Settings:
-    LLM_PROVIDER: str = field(default_factory=lambda: _env("LLM_PROVIDER", "anthropic"))
+    LLM_PROVIDER: str = field(default_factory=lambda: _env("LLM_PROVIDER", "groq"))
     LLM_MODEL: str = field(default_factory=lambda: _env("LLM_MODEL"))
     LLM_API_KEY: str = field(default_factory=lambda: _env("LLM_API_KEY"), repr=False)
     EMBEDDING_MODEL: str = field(default_factory=lambda: _env("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"))
