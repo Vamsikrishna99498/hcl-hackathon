@@ -127,7 +127,7 @@ def benchmark_table() -> list[BenchmarkRow]
 ## P3: workflows
 
 ```python
-# workflows/ask.py, compare.py, visual.py, synthesize.py: same signature for all four
+# workflows/ask.py, compare.py, visual.py: same signature for all three (W4 synthesize dropped for time)
 def run(question: str, route: Route) -> AnswerDraft
 # Hand-back rule: if a workflow cannot do its job (figure not found, only one paper),
 # it calls workflows.ask.run(question, route_with_note) once and returns that.
@@ -165,7 +165,7 @@ def mean(values: list[float]) -> float
 **`eval/questions.yaml`** (P5):
 ```yaml
 - id: Q01
-  category: factual            # factual | compare | visual | synthesis | missing | injection
+  category: factual            # factual | compare | visual | synthesis (answered by ask) | missing | injection
   question: "Which retriever does P3 use?"
   expected_key_facts: ["dense retriever", "Contriever"]
   expected_sources: ["P3-p4"]  # page-level "P3-p4" or figure-level "P3-fig2"

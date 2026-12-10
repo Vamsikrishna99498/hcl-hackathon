@@ -89,7 +89,7 @@ git commit -m "eval(questions): add 15 evaluation questions" -m "Assisted-by: Ch
 ## 5. Pull requests and merging (P1 is the merger)
 
 - P1 reviews every PR quickly (2–3 minutes): CI-free checklist below, then **Merge pull request → "Create a merge commit"**. **Do not use Squash**: it collapses everyone's commits into one and hides the history judges look at.
-- P1's own PRs: P2 or P3 clicks merge after a quick look.
+- P1's own PRs: P1 merges them (plan change: P1 writes all the code).
 - After a merge, everyone else runs `git pull --rebase origin master` on their branch.
 - Delete the branch on GitHub after merging (button on the PR).
 

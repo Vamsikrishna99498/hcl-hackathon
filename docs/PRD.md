@@ -2,6 +2,7 @@
 
 **Version:** 1.1 · **Date:** 2026-12-10 · **Build window:** ~4 hours, team of 5
 **Repo:** https://github.com/Vamsikrishna99498/hcl-hackathon (default branch `master`, managed with `uv`)
+**Scope change (2026-12-10):** W4 Synthesize is dropped for time; collection-wide questions are answered by W1 Ask. P1 writes all the code.
 **Team roles and git rules:** see `docs/team/README.md`, `docs/CONTRACTS.md`, `docs/GIT_WORKFLOW.md`
 **Event:** Same-day hackathon. Final submission = working app + public GitHub repo.
 
