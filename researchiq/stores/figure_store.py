@@ -5,6 +5,11 @@ from __future__ import annotations
 from researchiq.schemas import FigureCard
 
 
+def save_cards(paper_id: str, cards: list[FigureCard]) -> None:
+    """Persist a paper's cards as JSON (replaces any previous cards for that paper)."""
+    raise NotImplementedError
+
+
 def get_figure(paper_id: str, label: str) -> FigureCard | None:
     """Look up a card by label like "Figure 3" / "Table 2". Stub: returns None."""
     return None

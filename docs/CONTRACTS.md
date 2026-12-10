@@ -85,6 +85,8 @@ def validate_question(question: str) -> str   # cleaned question, or raises User
 
 # query/router.py
 def route(question: str) -> Route             # classifier + rules + entity extraction + fallback
+# DECISION (solo build): router = keyword/regex rules + entity extraction; only ambiguous questions go to ONE
+# strict-JSON LLM call (question text only, never paper text). No trained classifier; train_router() is a no-op.
 def train_router() -> None                    # fits on eval/router_train.yaml, saves to data/router.pkl
 
 # output_gate.py
@@ -122,6 +124,17 @@ def list_figures(paper_id: str, kind: str | None = None) -> list[FigureCard]
 def get_profile(paper_id: str) -> PaperProfile | None
 def all_profiles() -> list[PaperProfile]
 def benchmark_table() -> list[BenchmarkRow]
+def save_profile(profile: PaperProfile) -> None
+
+# Internal ingestion hooks (called by ingest/pipeline.py)
+# ingest/figures.py
+def extract_figures(pdf_path: Path, paper_id: str, use_llm: bool = True) -> list[FigureCard]
+# ingest/profiles.py
+def build_profile(paper_id: str, chunks: list[Chunk]) -> PaperProfile | None   # only called when use_llm
+# stores/figure_store.py
+def save_cards(paper_id: str, cards: list[FigureCard]) -> None
+# build_index(chunks, cards) also indexes each card (caption + description + referring text) as a Chunk
+# with id = card.id and type = "table" if card.kind == "table" else "figure".
 ```
 
 ## P3: workflows
