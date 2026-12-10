@@ -141,7 +141,7 @@ flowchart TB
 - **Chunk index:** Chroma (persistent, local) for vectors + `rank_bm25` for keywords; merge with reciprocal rank fusion (RRF, k=60). Metadata filters by `paper_id`, `type`.
 - **Figure cards:** stored in Chroma (description + caption + referring text embedded) and as JSON with `image_path`.
 - **Paper profiles:** JSON files `data/profiles/<paper_id>.json`; benchmark table derived in memory.
-- Embedding model: `BAAI/bge-small-en-v1.5` (local, sentence-transformers).
+- Embedding model: `sentence-transformers/all-MiniLM-L6-v2` (local, sentence-transformers; chosen over bge-small for speed).
 
 ### 6.3 Query pipeline
 
@@ -153,7 +153,7 @@ flowchart TB
   - suspicious chunks get an extra warning attribute.
 
 **FR-6 Router** (`query/router.py`)
-- **Level 1 — workflow:** embedding classifier (bge-small embeddings + scikit-learn LogisticRegression) over 4 classes: `ask`, `compare`, `visual`, `synthesize`. Trained on `eval/router_train.yaml` (~15 examples per class).
+- **Level 1 — workflow:** embedding classifier (MiniLM embeddings + scikit-learn LogisticRegression) over 4 classes: `ask`, `compare`, `visual`, `synthesize`. Trained on `eval/router_train.yaml` (~15 examples per class).
 - **Level 2 — mode:** keyword rules within the chosen workflow (e.g. "Figure" → `chart`, "Table" → `table`, "architecture/diagram" → `diagram`, "limitation" → `limitations`, "direction/future" → `directions`, "inconsistent/contradict/conflict" → `conflicts`, "enough evidence/missing" → `evidence_check`, "same benchmark/which papers report" → `by_benchmark`).
 - **Entity extraction (code, not LLM):** figure refs via regex `(Figure|Fig\.?|Table)\s*(\d+)`; paper refs by fuzzy match against catalogue titles / short names / `paper_id`.
 - **Consistency checks:** `compare/named_papers` needs ≥2 papers; `visual` needs a figure ref or a paper.
@@ -326,7 +326,7 @@ Files: `eval/questions.yaml`, `eval/router_train.yaml`, `eval/router_test.yaml`,
 | UI | Streamlit |
 | PDF | PyMuPDF (Docling optional) |
 | OCR fallback | Tesseract (optional) |
-| Embeddings | sentence-transformers `BAAI/bge-small-en-v1.5` |
+| Embeddings | sentence-transformers `sentence-transformers/all-MiniLM-L6-v2` |
 | Vector store | Chroma (local persistent) |
 | Keyword search | `rank_bm25` |
 | Router | scikit-learn LogisticRegression on embeddings + rules |

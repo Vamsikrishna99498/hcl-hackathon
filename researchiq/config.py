@@ -20,7 +20,7 @@ class Settings:
     LLM_PROVIDER: str = field(default_factory=lambda: _env("LLM_PROVIDER", "groq"))
     LLM_MODEL: str = field(default_factory=lambda: _env("LLM_MODEL"))
     LLM_API_KEY: str = field(default_factory=lambda: _env("LLM_API_KEY"), repr=False)
-    EMBEDDING_MODEL: str = field(default_factory=lambda: _env("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"))
+    EMBEDDING_MODEL: str = field(default_factory=lambda: _env("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"))
     LOG_LEVEL: str = field(default_factory=lambda: _env("LOG_LEVEL", "INFO"))
 
     DATA_DIR: Path = Path("data")

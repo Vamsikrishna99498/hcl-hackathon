@@ -51,7 +51,7 @@ Workflow modes:
 Function signatures between modules are fixed in `docs/CONTRACTS.md`. Code against those signatures; do not change them without P1.
 
 ## Tech stack
-Python 3.12 managed with **uv** · Streamlit · PyMuPDF · sentence-transformers `BAAI/bge-small-en-v1.5` · Chroma · rank_bm25 · scikit-learn · Pydantic v2 · python-dotenv · PyYAML · pytest. One hosted vision-capable LLM behind `researchiq/query/llm.py`: **Groq** (free tier, `groq` SDK), configured by env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY` (see `.env.example`). Free-tier rate limits are tight: run the full LLM ingestion once (P2) and share the stores zip rather than re-running.
+Python 3.12 managed with **uv** · Streamlit · PyMuPDF · sentence-transformers `sentence-transformers/all-MiniLM-L6-v2` · Chroma · rank_bm25 · scikit-learn · Pydantic v2 · python-dotenv · PyYAML · pytest. One hosted vision-capable LLM behind `researchiq/query/llm.py`: **Groq** (free tier, `groq` SDK), configured by env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY` (see `.env.example`). Free-tier rate limits are tight: run the full LLM ingestion once (P2) and share the stores zip rather than re-running.
 
 ## Commands
 ```bash
