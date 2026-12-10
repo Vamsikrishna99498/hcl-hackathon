@@ -1,7 +1,43 @@
 [project]
-name = "hcl-hackathon"
+name = "researchiq"
 version = "0.1.0"
-description = "Add your description here"
+description = "ResearchIQ: multimodal research assistant over a collection of research papers"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "chromadb>=1.5.9",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.2",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "rank-bm25>=0.2.2",
+    "rapidfuzz>=3.14.7",
+    "scikit-learn>=1.10.0",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "torch>=2.15.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["researchiq"]
+
+# CPU-only torch: the default Linux wheel pulls ~2 GB of CUDA libraries we don't need.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

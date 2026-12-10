@@ -8,3 +8,23 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Project data (not committed: licences, size, cost)
+data/pdfs/
+data/index/
+data/figures/
+data/profiles/
+data/router.pkl
+stores_*.zip
+logs/
+
+# Tools
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
