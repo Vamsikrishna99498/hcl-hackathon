@@ -58,6 +58,6 @@ A multimodal AI research assistant built in a 4-hour hackathon by 5 people. It w
 - README must include: problem, topic, features, architecture diagram, prerequisites, setup and run, paper catalogue, evaluation results, design decisions, limitations, risks, improvements, team members, acknowledgement of AI assistance.
 
 ## Tech stack
-Python 3.12 (uv), Streamlit, PyMuPDF, sentence-transformers (bge-small), Chroma, rank_bm25, scikit-learn, Pydantic, pytest, one hosted vision-capable LLM.
+Python 3.12 (uv), Streamlit, PyMuPDF, sentence-transformers (all-MiniLM-L6-v2), Chroma, rank_bm25, scikit-learn, Pydantic, pytest, one hosted vision-capable LLM.
 
 Wait for my task.

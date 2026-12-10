@@ -21,7 +21,7 @@ Commits: `test(ingest): add generated fixture paper`, `feat(ingest): add PDF fil
 > Implement per PRD FR-2, FR-3 (text part) and §6.2:
 > - ingest/parse.py: PyMuPDF page text with block bboxes; detect section headings (numbered lines / larger font); detect captions with regex ^(Figure|Fig\.|Table)\s*\d+[:.]; return page blocks with paper_id, page, section. Pages with no text → OCR if available, else mark unreadable; never crash.
 > - ingest/chunk.py: section-based chunks of ~500–800 tokens with small overlap; never split a table; prefix "[Paper: <title> | Section: <section>]" for embedding; ids P{n}-p{page}-c{i}; set suspicious=scan_injection(text).
-> - stores/index.py: Chroma persistent client in settings.INDEX_DIR + rank_bm25 over the same chunks (pickled), bge-small embeddings, reciprocal rank fusion (k=60); search with paper_ids/types filters; get_chunks; get_paper_chunks.
+> - stores/index.py: Chroma persistent client in settings.INDEX_DIR + rank_bm25 over the same chunks (pickled), MiniLM embeddings, reciprocal rank fusion (k=60); search with paper_ids/types filters; get_chunks; get_paper_chunks.
 > - ingest/pipeline.py: ingest_paths + CLI `python -m researchiq.ingest.pipeline <dir> [--no-llm]`; one failing file is reported in IngestReport.failed and does not stop the others; read titles from catalogue.load_catalogue() (stub OK: fall back to filename).
 > - tests/test_ingest.py and tests/test_index.py on the fixture PDF: chunks have page and section; search("BenchX results") returns the Results chunk first.
 

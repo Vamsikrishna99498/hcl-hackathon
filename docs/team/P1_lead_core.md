@@ -56,7 +56,7 @@ Commits (example): `feat(query): add trust gate input validation`, `feat(query):
 
 ## Task 4: Router (1:30–2:30) → branch `p1/router`
 Needs P4's `eval/router_train.yaml` and `router_test.yaml` (due 1:45). Until they arrive, use 5 examples per class that you write yourself.
-> Implement query/router.py per PRD FR-6: level 1 = bge-small embeddings + LogisticRegression on eval/router_train.yaml (4 workflow classes), cached to data/router.pkl by train_router(); level 2 = keyword rules for the mode; entity extraction with regex for figure/table refs and catalogue.match_papers for papers; consistency checks; confidence < 0.6 or failed check → ask/answer. Validate into Route (extra="forbid"). tests/test_router.py: accuracy on eval/router_test.yaml printed, plus tests that adversarial questions still return a valid Route.
+> Implement query/router.py per PRD FR-6: level 1 = MiniLM embeddings + LogisticRegression on eval/router_train.yaml (4 workflow classes), cached to data/router.pkl by train_router(); level 2 = keyword rules for the mode; entity extraction with regex for figure/table refs and catalogue.match_papers for papers; consistency checks; confidence < 0.6 or failed check → ask/answer. Validate into Route (extra="forbid"). tests/test_router.py: accuracy on eval/router_test.yaml printed, plus tests that adversarial questions still return a valid Route.
 
 Commits: `feat(router): embedding classifier for workflow`, `feat(router): keyword rules for modes and entity extraction`, `test(router): held-out accuracy and adversarial cases`.
 
